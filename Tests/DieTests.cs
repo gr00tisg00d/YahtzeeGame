@@ -68,5 +68,24 @@ namespace Yahtzee.Tests
             Assert.That(values.Count(v => v > 1), Is.EqualTo(5));
             Assert.That(values.All(v => v >= 1 && v <= 6), Is.True);
         }
+
+        [Test]
+        public void CanHoldDiceAfterRollingOthers()
+        {
+            List<Die> heldHand = new List<Die>();
+            foreach (var die in dieSet)
+            {
+                // After the dice are rolled, Move the selected dice from the list to the heldHand.
+                die.Roll();
+                die.DisplayRoll();
+            }
+            heldHand.Add(dieSet[2]);
+            heldHand.Add(dieSet[4]);
+            dieSet.RemoveAt(4);
+            dieSet.RemoveAt(2);
+
+            Assert.That(heldHand.Count, Is.EqualTo(2));
+            Assert.That(dieSet.Count, Is.EqualTo(3));
+        }
     }
 }

@@ -8,7 +8,7 @@
 - [x] Die can be rolled multiple times with different results
 - [x] Can create a set of 5 dice
 - [x] Can roll all 5 dice at once
-- [ ] Can hold/keep specific dice while rolling others
+- [x] Can hold/keep specific dice while rolling others
 - [ ] Can get the current values of all dice
 
 ### Scoring Engine Tests

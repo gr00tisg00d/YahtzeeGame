@@ -15,5 +15,10 @@ namespace Yahtzee
         {
             Value = _random.Next(1, 7); // Randomly generate a number inclusively between the range of 1-6
         }
+
+        public void DisplayRoll()
+        {
+            Console.WriteLine(Value);
+        }
     }
 }
