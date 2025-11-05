@@ -7,7 +7,7 @@
 - [x] Die has a value between 1 and 6 when rolled
 - [x] Die can be rolled multiple times with different results
 - [x] Can create a set of 5 dice
-- [ ] Can roll all 5 dice at once
+- [x] Can roll all 5 dice at once
 - [ ] Can hold/keep specific dice while rolling others
 - [ ] Can get the current values of all dice
 

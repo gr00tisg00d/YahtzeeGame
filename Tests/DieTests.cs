@@ -7,11 +7,20 @@ namespace Yahtzee.Tests
     public class DieTests
     {
         private Die die;
+        private List<Die> dieSet;
 
         [SetUp]
         public void SetUp()
         {
             die = new Die();
+            dieSet = new List<Die>
+            {
+                new Die(),
+                new Die(),
+                new Die(),
+                new Die(),
+                new Die()
+            };
         }
 
         [Test]
@@ -43,16 +52,21 @@ namespace Yahtzee.Tests
         [Test]
         public void CanCreateASetOfFiveDice()
         {
-            var die1 = new Die();
-            var die2 = new Die();
-            var die3 = new Die();
-            var die4 = new Die();
-            var die5 = new Die();
-
-            List<Die> dieSet = new List<Die> { die1, die2, die3, die4, die5 };
-
             Assert.That(dieSet.Count, Is.EqualTo(5));
             Assert.That(dieSet.All(d => d != null), Is.True);
+        }
+
+        [Test]
+        public void CanRollAllFiveDiceAtOnce()
+        {
+            var values = new List<int>();
+            for (int i = 0; i < dieSet.Count; i++)
+            {
+                dieSet[i].Roll();
+                values.Add(dieSet[i].Value);
+            }
+            Assert.That(values.Count(v => v > 1), Is.EqualTo(5));
+            Assert.That(values.All(v => v >= 1 && v <= 6), Is.True);
         }
     }
 }
