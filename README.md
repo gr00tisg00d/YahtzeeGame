@@ -1,9 +1,5 @@
 # Yahtzee Hand Ranking - Test-Driven Development
 
-## Assignment Overview
-
-Create an application that will rank a "hand" of dice in Yahtzee and tell you what type it is. The application should be able to distinguish between different hand types but does not need to calculate scores or implement a complete game.
-
 ## Hand Types to Detect
 
 - **Yahtzee** (Five of a kind) - All five dice show the same value
@@ -31,20 +27,3 @@ Create an application that will rank a "hand" of dice in Yahtzee and tell you wh
 - [x] Handle different arrangements of same hand type
 - [x] Validate input has exactly five dice
 - [x] Validate dice values are between 1 and 6
-
-## Implementation Strategy
-
-1. Create a `YahtzeeHand` class to represent five dice
-2. Implement hand ranking methods using LINQ for grouping and counting
-3. Create tests for each hand type with known dice combinations
-4. Use TDD cycle: Red (failing test) → Green (minimal implementation) → Refactor
-
-## Commit Strategy
-
-Following TDD principles, commit after each test passes with descriptive messages like:
-- "Can detect Yahtzee"
-- "Can detect four of a kind"
-- "Can detect full house"
-- "Can detect two pair"
-
-Each commit represents a working increment of functionality.
