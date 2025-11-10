@@ -6,8 +6,8 @@ namespace Yahtzee.Tests
     [TestFixture]
     public class DieTests
     {
-        private Die die;
-        private List<Die> dieSet;
+        private Die die = null!;
+        private List<Die> dieSet = null!;
 
         [SetUp]
         public void SetUp()
@@ -65,7 +65,7 @@ namespace Yahtzee.Tests
                 dieSet[i].Roll();
                 values.Add(dieSet[i].Value);
             }
-            Assert.That(values.Count(v => v > 1), Is.EqualTo(5));
+            Assert.That(values.Count, Is.EqualTo(5));
             Assert.That(values.All(v => v >= 1 && v <= 6), Is.True);
         }
 

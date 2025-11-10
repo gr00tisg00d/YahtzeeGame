@@ -1,34 +1,33 @@
 // Player information class
 
-using System.Dynamic;
-
-public class Player
+namespace Yahtzee
 {
-
-    private string _name;
-    private string userInput;
-
-    public Player(string Name)
+    public class Player
     {
-        this._name = Name;
-        this.userInput = userInput;
-    }
+        private string _name;
+        private string? userInput;
 
-    public string Name
-    {
-        get { return _name; }
-        set { _name = value; }
-    }
+        public Player(string name)
+        {
+            this._name = name;
+            this.userInput = null;
+        }
 
-    public string UserInput
-    {
-        get { return userInput; }
-        set { userInput = value; }
-    }
+        public string Name
+        {
+            get { return _name; }
+            set { _name = value; }
+        }
 
-    public string GetUserSelection()
-    {
-        return userInput = Console.ReadLine();
-    }
+        public string? UserInput
+        {
+            get { return userInput; }
+            set { userInput = value; }
+        }
 
+        public string? GetUserSelection()
+        {
+            return userInput = Console.ReadLine();
+        }
+    }
 }
